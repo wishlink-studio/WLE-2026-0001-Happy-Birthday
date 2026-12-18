@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --velvet-bg: #08040e;
+  --velvet-card: rgba(25, 12, 34, 0.74);
+  --rosegold-1: #f7d6d0;
+  --rosegold-2: #e5a49b;
+  --rosegold-3: #c97b84;
+  --champagne: #f6e0b5;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: radial-gradient(circle at 18% 10%, #2a1033 0%, #10061a 46%, #06030b 100%);
+  color: #fdf2f4;
+  font-family: var(--font-myanmar), var(--font-sans), system-ui, sans-serif;
+  line-height: 1.75;
+  overflow-x: hidden;
+}
+
+.font-editorial {
+  font-family: var(--font-editorial), Georgia, serif;
+}
+
+.font-myanmar {
+  font-family: var(--font-myanmar), var(--font-sans), sans-serif;
+  line-height: 1.85;
+}
+
+/* Luxury Rose-Gold Shimmer Text */
+.text-rosegold {
+  background: linear-gradient(115deg, #fff6f4 0%, #f6c7be 25%, #e29587 50%, #f9e2b8 76%, #ffffff 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: foilShimmer 5.5s linear infinite;
+}
+
+@keyframes foilShimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 220% center; }
+}
+
+/* Glass Velvet Card with Subtle Rose-Gold Rim */
+.velvet-card {
+  background: linear-gradient(150deg, rgba(38, 16, 46, 0.78), rgba(14, 7, 22, 0.9));
+  border: 1px solid rgba(235, 175, 165, 0.25);
+  box-shadow:
+    0 24px 64px -22px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(255, 226, 220, 0.16);
+  backdrop-filter: blur(22px);
+}
+
+/* Diagonal Metallic Sheen Sweep */
+@keyframes shimmerSweep {
+  0% { transform: translateX(-140%) skewX(-22deg); }
+  100% { transform: translateX(240%) skewX(-22deg); }
+}
+
+.shimmer-sweep::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 232, 222, 0.12), transparent);
+  animation: shimmerSweep 5.5s ease-in-out infinite;
+}
+
+/* Realistic Flickering Candle Flame */
+@keyframes candleFlicker {
+  0%, 100% {
+    transform: translateX(-50%) scale(1, 1) rotate(-2deg);
+    filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.92));
+  }
+  35% {
+    transform: translateX(-50%) scale(1.1, 0.93) rotate(3deg);
+    filter: drop-shadow(0 0 18px rgba(244, 114, 182, 0.9));
+  }
+  70% {
+    transform: translateX(-50%) scale(0.94, 1.1) rotate(-3deg);
+    filter: drop-shadow(0 0 14px rgba(253, 224, 71, 0.95));
+  }
+}
+
+.flame-outer {
+  animation: candleFlicker 0.6s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+@keyframes smokeRise {
+  0% {
+    opacity: 0.75;
+    transform: translate(-50%, 0px) scale(0.7);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -36px) scale(1.9);
+  }
+}
+
+.smoke-puff {
+  animation: smokeRise 1.4s ease-out forwards;
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 9s linear infinite;
+}
+
+@keyframes floatGentle {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+.animate-float-gentle {
+  animation: floatGentle 4.2s ease-in-out infinite;
+}
