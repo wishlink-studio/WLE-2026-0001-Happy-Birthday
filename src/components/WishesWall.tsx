@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import confetti from 'canvas-confetti';
 import { Heart, Send } from 'lucide-react';
 import { BIRTHDAY_CONFIG, WishItem } from '@/config/birthday.config';
+import { sendBirthdayTelegramAlert } from '@/lib/notify';
 
 const STORAGE_KEY = 'wishlink_wle_2026_0001_wishes_v1';
 
@@ -52,6 +53,16 @@ export function WishesWall() {
     setMessage('');
     setSubmittedNotice(true);
     setTimeout(() => setSubmittedNotice(false), 3000);
+
+    void sendBirthdayTelegramAlert({
+      eventType: 'birthday_wish',
+      title: `💌 New Birthday Wish From ${newWish.sender}`,
+      message: newWish.message,
+      details: {
+        Sender: newWish.sender,
+        Relationship: newWish.role,
+      },
+    });
 
     confetti({
       particleCount: 40,

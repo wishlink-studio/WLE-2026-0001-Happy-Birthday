@@ -308,7 +308,7 @@ export default function HappyBirthdayPage() {
           <div className="relative h-44 w-full overflow-hidden sm:h-52">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/memory-flatlay.jpg"
+              src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/images/memory-flatlay.jpg`}
               alt="Velvet Birthday Invitation Flatlay"
               className="h-full w-full object-cover"
             />

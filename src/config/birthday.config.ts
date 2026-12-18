@@ -40,6 +40,8 @@ export interface DressSwatch {
   hex: string;
 }
 
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH || '';
+
 export const BIRTHDAY_CONFIG = {
   // Set to `false` before delivering to a real paying client
   isShowcaseDemo: true,
@@ -56,7 +58,7 @@ export const BIRTHDAY_CONFIG = {
   birthdayDateDisplayMy: 'စနေနေ့၊ ဒီဇင်ဘာ ၂၆၊ ၂၀၂၆',
   birthdayDateDisplayEn: 'Saturday, December 26, 2026',
   targetIsoDate: '2026-12-26T12:00:00Z', // 2026-12-26 6:30 PM MMT (+06:30)
-  avatarImageUrl: '/images/hero-portrait.jpg',
+  avatarImageUrl: `${BASE}/images/hero-portrait.jpg`,
 
   // Envelope Intro Gate
   intro: {
@@ -82,7 +84,7 @@ export const BIRTHDAY_CONFIG = {
   party: {
     venueNameMy: 'Skyline Velvet Rooftop Lounge (၁၈ ထပ်)',
     venueNameEn: 'Skyline Velvet Rooftop Lounge • Level 18',
-    venueImageUrl: '/images/venue-rooftop.jpg',
+    venueImageUrl: `${BASE}/images/venue-rooftop.jpg`,
     dateMy: 'စနေနေ့၊ ဒီဇင်ဘာ ၂၆၊ ၂၀၂၆',
     dateEn: 'SAT, DEC 26, 2026',
     timeMy: 'ညနေ ၆:၃၀ နာရီ မှ ည ၁၀:၃၀ နာရီ အထိ',
@@ -147,7 +149,7 @@ export const BIRTHDAY_CONFIG = {
     unlockedMessageMy:
       'ဒီနှစ်သစ် မွေးနေ့ကစပြီး စိတ်ကူးထားသမျှ အိပ်မက်တိုင်း အမှန်တကယ်ဖြစ်မြောက်ပြီး ချစ်ခင်သူများနဲ့အတူ ပိုမိုတောက်ပနိုင်ပါစေ။',
     relightBtnMy: 'ဖယောင်းတိုင် ပြန်ထွန်းမည်',
-    realCakeImageUrl: '/images/memory-cake.jpg',
+    realCakeImageUrl: `${BASE}/images/memory-cake.jpg`,
   },
 
   // Heartfelt Birthday Letter
@@ -174,7 +176,7 @@ export const BIRTHDAY_CONFIG = {
       titleMy: '၂၄ နှစ်ပြည့် Rose-Gold Studio ဓာတ်ပုံ',
       titleEn: '24th Velvet Editorial',
       captionMy: 'မွေးနေ့အမှတ်တရ အထူးရိုက်ကူးထားသော Champagne Rose-Gold Sparkler Portrait။',
-      imageUrl: '/images/hero-portrait.jpg',
+      imageUrl: `${BASE}/images/hero-portrait.jpg`,
       palette: 'from-[#6b2149] via-[#b76e79] to-[#2a1026]',
       tag: 'COVER SHOOT',
     },
@@ -185,7 +187,7 @@ export const BIRTHDAY_CONFIG = {
       titleMy: 'Skyline Velvet Rooftop ညစာစားပွဲခန်းမ',
       titleEn: 'Rooftop Banquet Setting',
       captionMy: 'ဖယောင်းတိုင်အလင်းရောင်နဲ့ နှင်းဆီပန်းများအလှဆင်ထားသော ၁၈ ထပ် Rooftop ညစာစားပွဲ။',
-      imageUrl: '/images/venue-rooftop.jpg',
+      imageUrl: `${BASE}/images/venue-rooftop.jpg`,
       palette: 'from-[#854d0e] via-[#d4956a] to-[#3b1528]',
       tag: 'ROOFTOP VENUE',
     },
@@ -196,7 +198,7 @@ export const BIRTHDAY_CONFIG = {
       titleMy: '၃ ထပ် Rose-Gold & Macaron မွေးနေ့ကိတ်',
       titleEn: 'Artisan Velvet Birthday Cake',
       captionMy: 'ရွှေပြားအလှဆင်မှု၊ ပြင်သစ် Macaron နှင့် နှင်းဆီပန်းများဖြင့် အထူးမှာယူထားသော ကိတ်မုန့်။',
-      imageUrl: '/images/memory-cake.jpg',
+      imageUrl: `${BASE}/images/memory-cake.jpg`,
       palette: 'from-[#9f1239] via-[#e11d48] to-[#451a03]',
       tag: 'SIGNATURE CAKE',
     },
@@ -207,7 +209,7 @@ export const BIRTHDAY_CONFIG = {
       titleMy: 'Champagne Tower နှင့် ဂုဏ်ပြုညချမ်း',
       titleEn: 'Golden Champagne Tower',
       captionMy: 'ရွှေရောင်မီးဆိုင်းများအောက်မှာ ၂၄ နှစ်ပြည့် အောင်ပွဲခံ ခွက်ချင်းတိုက် ဂုဏ်ပြုမည့်အခိုက်အတန့်။',
-      imageUrl: '/images/memory-gala.jpg',
+      imageUrl: `${BASE}/images/memory-gala.jpg`,
       palette: 'from-[#78350f] via-[#d97706] to-[#1e1b4b]',
       tag: 'GALA TOAST',
     },
@@ -218,7 +220,7 @@ export const BIRTHDAY_CONFIG = {
       titleMy: 'နေဝင်ချိန် နှင်းဆီပန်းစည်း အမှတ်တရ',
       titleEn: 'Sunset Terrace Roses',
       captionMy: 'နွေးထွေးသော Golden Hour အလင်းတန်းလေးနဲ့ မှတ်တမ်းတင်ထားသော နေ့လယ်ခင်းအမှတ်တရ။',
-      imageUrl: '/images/memory-portrait.jpg',
+      imageUrl: `${BASE}/images/memory-portrait.jpg`,
       palette: 'from-[#4c1d95] via-[#a855f7] to-[#be185d]',
       tag: 'GOLDEN HOUR',
     },
@@ -229,7 +231,7 @@ export const BIRTHDAY_CONFIG = {
       titleMy: 'သူငယ်ချင်းများနှင့် Sparkler ညချမ်း',
       titleEn: 'Starlight Friends Toast',
       captionMy: 'ချစ်ခင်ရသူအားလုံးနဲ့အတူ ကြယ်ရောင်အောက်မှာ ခွက်ချင်းတိုက် ဆင်နွှဲမည့် ညချမ်း။',
-      imageUrl: '/images/memory-friends.jpg',
+      imageUrl: `${BASE}/images/memory-friends.jpg`,
       palette: 'from-[#831843] via-[#f472b6] to-[#312e81]',
       tag: 'FRIENDS NIGHT',
     },

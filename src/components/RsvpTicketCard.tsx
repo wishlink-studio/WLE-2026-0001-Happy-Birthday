@@ -6,6 +6,7 @@ import confetti from 'canvas-confetti';
 import QRCode from 'qrcode';
 import { Ticket, CheckCircle2, Users, Music2, Sparkles, RotateCcw } from 'lucide-react';
 import { BIRTHDAY_CONFIG } from '@/config/birthday.config';
+import { sendBirthdayTelegramAlert } from '@/lib/notify';
 
 interface RsvpRecord {
   guestName: string;
@@ -71,6 +72,19 @@ export function RsvpTicketCard() {
     } catch {
       // Ignore storage errors
     }
+
+    void sendBirthdayTelegramAlert({
+      eventType: 'rsvp',
+      title: `🎟️ New Party RSVP — ${record.guestName}`,
+      details: {
+        'Guest Name': record.guestName,
+        'Contact / Handle': record.phone,
+        Attendance: record.attending === 'yes' ? 'Attending ✨' : 'Sending Warm Wishes ♥',
+        'Guest Count': record.guests,
+        'VIP Pass Code': record.passCode,
+        'Song Request': record.songRequest || 'None',
+      },
+    });
 
     confetti({
       particleCount: 95,
